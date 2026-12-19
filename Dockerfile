@@ -1,0 +1,12 @@
+FROM maven:3.9.9-eclipse-temurin-17 AS build
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+RUN mvn -B clean package -DskipTests
+
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY --from=build /app/target/way2news-1.0.0.war app.war
+ENV PORT=8090
+EXPOSE 8090
+ENTRYPOINT ["java", "-jar", "app.war"]
