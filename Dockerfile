@@ -9,4 +9,4 @@ WORKDIR /app
 COPY --from=build /app/target/way2news-1.0.0.war app.war
 ENV PORT=8090
 EXPOSE 8090
-ENTRYPOINT ["java", "-jar", "app.war"]
+ENTRYPOINT ["sh", "-c", "exec java -XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -XX:+TieredCompilation -XX:TieredStopAtLevel=1 -Djava.security.egd=file:/dev/./urandom -Dserver.port=${PORT:-8090} -jar app.war"]
